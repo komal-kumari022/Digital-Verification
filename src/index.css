@@ -1,13 +1,72 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+/* ------------------ Neumorphic Global Styles ------------------ */
+
+:root {
+  --neu-bg: #e9eef5;
+  --neu-shadow-dark: #c5ccd6;
+  --neu-shadow-light: #ffffff;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  background: var(--neu-bg);
+}
+
+/* Main neumorphic card */
+.neu-card {
+  background: var(--neu-bg);
+  border-radius: 20px;
+  box-shadow:
+    10px 10px 20px var(--neu-shadow-dark),
+    -10px -10px 20px var(--neu-shadow-light);
+}
+
+/* Soft inner section */
+.neu-soft {
+  background: var(--neu-bg);
+  border-radius: 16px;
+  box-shadow:
+    inset 4px 4px 8px var(--neu-shadow-dark),
+    inset -4px -4px 8px var(--neu-shadow-light);
+}
+
+/* Neumorphic input fields */
+.neu-input {
+  background: var(--neu-bg);
+  border-radius: 12px;
+  box-shadow:
+    inset 4px 4px 8px var(--neu-shadow-dark),
+    inset -4px -4px 8px var(--neu-shadow-light);
+  border: none;
+}
+
+/* Neumorphic button */
+.neu-button {
+  /* use background-color so Tailwind background-image utilities (e.g. bg-primary-gradient) can layer on top */
+  background-color: var(--neu-bg);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  box-shadow:
+    6px 6px 12px var(--neu-shadow-dark),
+    -6px -6px 12px var(--neu-shadow-light);
+  transition: 0.2s ease;
+}
+
+/* Neumorphic button active effect */
+.neu-button:active {
+  box-shadow:
+    inset 4px 4px 8px var(--neu-shadow-dark),
+    inset -4px -4px 8px var(--neu-shadow-light);
+  transform: scale(0.97);
+}
+
+/* make gradient buttons keep a subtle neumorphic highlight on top of the image */
+.neu-button.bg-primary-gradient {
+  /* preserve rounded look and ensure text contrast is handled by the component */
+  color: white;
 }
